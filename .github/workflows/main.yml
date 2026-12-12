@@ -12,7 +12,9 @@ on:
 jobs:
     deploy-fake:
         runs-on: ubuntu-latest
-        environment: ${{ inputs.AMBIENTE_DEPLOY }}
+        environment:
+            name: ${{ inputs.AMBIENTE_DEPLOY }}
+            url: "http://${{ inputs.AMBIENTE_DEPLOY }}.teste.com"
         steps:
             - name: Fake de deploy em ambiente
               run: echo "Deploy no ambiente de ${{ vars.AMBIENTE_DEPLOY }}"
